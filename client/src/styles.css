@@ -294,3 +294,53 @@ a.tag:hover { text-decoration: none; filter: brightness(.96); }
 .todo-item b { min-width: 22px; text-align: center; font-size: 17px; } .todo-item span { flex: 1; } .todo-item em { font-style: normal; color: var(--pri); font-weight: 500; white-space: nowrap; }
 .todo-item.warn { background: #fff8ea; border-color: #f3dfb0; } .todo-item.warn b { color: var(--warn); }
 .todo-item.ok b { color: var(--ok); }
+
+/* ---- Telefon va planshet ---- */
+.nav-links { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.topbar .who { color: #c9d1dc; font-size: 14px; white-space: nowrap; margin-right: 6px; }
+.exam { height: 100dvh; }
+@media (max-width: 900px) {
+  .topbar { height: auto; flex-wrap: wrap; padding: 8px 12px 0; row-gap: 6px; overflow: visible; }
+  .topbar .logo { margin-right: 0; }
+  .topbar .who { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
+  .nav-links { order: 10; width: calc(100% + 24px); margin: 0 -12px; padding: 0 12px 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav-links::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 760px) {
+  /* iOS maydonga bosilganda sahifani kattalashtirmasligi uchun */
+  input[type=text], input[type=password], input[type=number], input[type=datetime-local], input:not([type]), select, textarea { font-size: 16px; }
+  .btn { padding: 9px 14px; } .btn.sm { padding: 6px 11px; font-size: 14px; } .btn.big { padding: 13px 22px; }
+  .topbar .who { display: none; }
+  .head { gap: 8px; } .head > .grow { min-width: 100%; }
+  .skill-tabs { grid-template-columns: 1fr 1fr; gap: 8px; } .skill-tab.all { grid-column: 1 / -1; } .skill-tab { padding: 10px 12px; }
+  .hero { gap: 14px; } .hero .btn.big { width: 100%; } .hero h2 { font-size: 20px; }
+  .step { align-items: flex-start; gap: 12px; padding: 14px 8px; } .step > .grow { min-width: 0; flex: 1; } .step > .btn { margin-left: 38px; }
+  .todo-item { flex-wrap: wrap; gap: 6px 10px; } .todo-item span { min-width: 0; flex: 1; } .todo-item em { width: 100%; padding-left: 32px; }
+  table.list th, table.list td { padding: 10px 12px; }
+  .card.table-wrap { border-radius: 10px; }
+  .overlay { padding: 10px; align-items: flex-end; } .dialog { padding: 18px; border-radius: 16px; max-height: 92dvh; }
+  .form { grid-template-columns: 1fr; }
+  .bands { grid-template-columns: repeat(3, 1fr); gap: 8px; } .band-box.total { grid-column: 1 / -1; } .band-box b { font-size: 24px; }
+  .tabs { display: flex; overflow-x: auto; flex-wrap: nowrap; } .tabs button { white-space: nowrap; }
+  .ed-row { flex-wrap: wrap; }
+
+  /* Imtihon ekrani */
+  .exam-top { height: auto; min-height: 46px; flex-wrap: wrap; gap: 6px 10px; padding: 6px 10px; font-size: 14px; }
+  .exam-top .cand, .exam-top .sep, .exam-top .btn:not(.primary) { display: none; }
+  .exam-top .grow { flex: 1 1 0; min-width: 0; }
+  .exam-top .volume input { width: 70px; } .exam-top .offline { order: 20; width: 100%; text-align: center; }
+  .exam-top .btn.primary { padding: 6px 14px; }
+  .single-pane { padding: 14px 14px 32px; }
+  .part-head { flex-wrap: wrap; gap: 8px; } .part-head audio { max-width: 100%; flex-basis: 100%; }
+  .split { flex-direction: column; }
+  .split > .pane { width: auto !important; flex: 1 1 50% !important; min-height: 0; padding: 14px 14px 24px; }
+  .split > .pane.passage { border-bottom: 3px solid #cfd6e4; font-size: 15.5px; }
+  .split > .divider { display: none; }
+  .nav-part, .nav-part.on { flex: none; } .nav-q { min-width: 34px; height: 34px; font-size: 14px; }
+  .exam-nav { min-height: 50px; scrollbar-width: none; } .exam-nav::-webkit-scrollbar { display: none; }
+  input.blank { width: 120px; padding: 5px 6px; } .slot { min-width: 100px; min-height: 34px; line-height: 30px; }
+  .opt { padding: 8px; } .chip { padding: 7px 12px; }
+  .rich table { display: block; overflow-x: auto; max-width: 100%; }
+  .speak-card { padding: 16px; margin-top: 8px; } .label-img .empty { width: 300px; }
+}
+.card + .skill-tabs { margin-top: 16px; }

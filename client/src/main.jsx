@@ -90,9 +90,9 @@ function Layout() {
     <>
       <nav className="topbar no-print">
         <span className="logo">IELTS Mock</span>
-        {MENU[user.role].map(([to, uz, en]) => <NavLink key={to} to={to} end={to === '/'} className="nav">{t(uz, en)}</NavLink>)}
+        <div className="nav-links">{MENU[user.role].map(([to, uz, en]) => <NavLink key={to} to={to} end={to === '/'} className="nav">{t(uz, en)}</NavLink>)}</div>
         <span className="grow" />
-        <span style={{ color: '#c9d1dc', fontSize: 14, whiteSpace: 'nowrap' }}>{user.full_name}{user.group_name ? ` · ${user.group_name}` : ''}</span>
+        <span className="who">{user.full_name}{user.group_name ? ` · ${user.group_name}` : ''}</span>
         <button className="btn sm" onClick={() => setLang(lang === 'uz' ? 'en' : 'uz')}>{lang === 'uz' ? 'EN' : 'UZ'}</button>
         <button className="btn sm" onClick={() => setPw(true)}>{t('Parol', 'Password')}</button>
         <button className="btn sm" onClick={logout}>{t('Chiqish', 'Sign out')}</button>
