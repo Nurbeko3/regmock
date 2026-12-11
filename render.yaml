@@ -1,0 +1,17 @@
+# Render: faqat backend (API). Interfeys Vercel'da, baza Neon'da.
+services:
+  - type: web
+    name: regmock-api
+    runtime: node
+    plan: free
+    region: ohio # Neon bazasi us-east-2 (Ohio) da — bir xil hudud tezroq ishlaydi
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL # Neon pooled ulanish satri (-pooler)
+        sync: false
+      - key: DATABASE_URL_UNPOOLED # Neon to'g'ridan-to'g'ri ulanish satri (sxema yaratish uchun)
+        sync: false

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+*.log
+.neon
+.env
+.env.local
+.vercel
