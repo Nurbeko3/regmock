@@ -28,19 +28,18 @@ export default function Listening({ data, ex, code, candidate }) {
     const made = [];
     (async () => {
       try {
-        const u = [];
-        for (const p of parts) {
-          if (!p.audio) {
-            u.push(null);
-            continue;
-          }
-          const r = await fetch(media(p.audio), { credentials: 'same-origin' });
-          if (!r.ok) throw new Error('Audio could not be loaded');
-          const url = URL.createObjectURL(await r.blob());
-          made.push(url);
-          u.push(url);
-          if (!dead) setLoaded(made.length);
-        }
+        // Barcha partlar bir vaqtda yuklanadi (ketma-ket yuklash 4 baravargacha sekinroq edi)
+        const u = await Promise.all(
+          parts.map(async (p) => {
+            if (!p.audio) return null;
+            const r = await fetch(media(p.audio), { credentials: 'same-origin' });
+            if (!r.ok) throw new Error('Audio could not be loaded');
+            const url = URL.createObjectURL(await r.blob());
+            made.push(url);
+            if (!dead) setLoaded(made.length);
+            return url;
+          })
+        );
         if (!dead) setUrls(u);
       } catch (e) {
         if (!dead) setLoadErr(e.message);
