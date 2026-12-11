@@ -71,8 +71,8 @@ export default function SessionDetail() {
   return (
     <>
       <div className="head">
-        <h1>{s.title}</h1>
-        <Link to="/" className="btn">← {t('Sessiyalar', 'Sessions')}</Link>
+        <div className="grow"><h1>{s.title}</h1><p className="lead">{t("Jadval har 10 soniyada yangilanadi. Ko'nikma yorlig'ini bossangiz, faqat o'sha bo'lim ko'rinadi.", 'The table refreshes every 10 seconds. Click a skill tab to see only that section.')}</p></div>
+        <Link to="/sessions" className="btn">← {t('Sessiyalar', 'Sessions')}</Link>
         <button className="btn" onClick={() => setEdit(true)}>{t('Tahrirlash', 'Edit')}</button>
         <a className="btn" href={`/api/sessions/${id}/xlsx`}>Excel</a>
         <button className="btn" onClick={() => window.print()}>PDF</button>
@@ -136,7 +136,7 @@ export default function SessionDetail() {
           </tbody>
         </table>
       </div>}
-      <button className="btn danger no-print" style={{ marginTop: 16 }} onClick={() => act(async () => (await api(`/sessions/${id}?force=1`, { method: 'DELETE' }), nav('/')), t("Sessiya va undagi BARCHA natijalar o'chirilsinmi? Bu amalni qaytarib bo'lmaydi.", 'Delete this session and ALL its results? This cannot be undone.'))}>
+      <button className="btn danger no-print" style={{ marginTop: 16 }} onClick={() => act(async () => (await api(`/sessions/${id}?force=1`, { method: 'DELETE' }), nav('/sessions')), t("Sessiya va undagi BARCHA natijalar o'chirilsinmi? Bu amalni qaytarib bo'lmaydi.", 'Delete this session and ALL its results? This cannot be undone.'))}>
         {t("Sessiyani o'chirish", 'Delete session')}
       </button>
       {edit && <SessionForm session={s} onClose={() => setEdit(false)} onSaved={() => (setEdit(false), reload())} />}

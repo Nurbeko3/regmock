@@ -9,6 +9,7 @@ import Exam from './exam/Exam.jsx';
 import StudentHome from './pages/StudentHome.jsx';
 import Result from './pages/Result.jsx';
 import Sessions from './pages/Sessions.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import SessionDetail from './pages/SessionDetail.jsx';
 import { Queue, Grade } from './pages/Grading.jsx';
 import Reports from './pages/Reports.jsx';
@@ -42,10 +43,11 @@ function Login() {
         <Field label={t('Parol', 'Password')}><input type="password" autoComplete="current-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></Field>
         {err && <p className="error">{err}</p>}
         <div className="row">
-          <button className="btn primary" disabled={busy}>{t('Kirish', 'Sign in')}</button>
+          <button className="btn primary" disabled={busy}>{busy ? t('Kirilmoqda…', 'Signing in…') : t('Kirish', 'Sign in')}</button>
           <span className="grow" />
           <button type="button" className="btn link" onClick={() => setLang(lang === 'uz' ? 'en' : 'uz')}>{lang === 'uz' ? 'English' : "O'zbekcha"}</button>
         </div>
+        <p className="hint" style={{ margin: '16px 0 0' }}>{t("Login va parolni o'qituvchingiz yoki administrator beradi. Parolni unutgan bo'lsangiz, ularga murojaat qiling.", 'Your teacher or administrator gives you the login and password. Ask them if you forget it.')}</p>
       </form>
     </div>
   );
@@ -78,7 +80,7 @@ function PasswordDialog({ onClose }) {
 
 const MENU = {
   student: [['/', 'Mocklar', 'Mocks']],
-  admin: [['/', 'Sessiyalar', 'Sessions'], ['/grading', 'Baholash', 'Grading'], ['/reports', 'Hisobotlar', 'Reports'], ['/users', 'Foydalanuvchilar', 'Users'], ['/groups', 'Guruhlar', 'Groups'], ['/content', 'Testlar', 'Tests'], ['/bands', 'Band jadvali', 'Band table']],
+  admin: [['/', 'Bosh sahifa', 'Home'], ['/content', 'Testlar', 'Tests'], ['/groups', 'Guruhlar', 'Groups'], ['/users', 'Foydalanuvchilar', 'Users'], ['/sessions', 'Sessiyalar', 'Sessions'], ['/grading', 'Baholash', 'Marking'], ['/reports', 'Hisobotlar', 'Reports'], ['/bands', 'Band jadvali', 'Band table']],
 };
 
 function Layout() {
@@ -120,7 +122,8 @@ function App() {
         )}
         {staff && (
           <>
-            <Route path="/" element={<Sessions />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/sessions" element={<Sessions />} />
             <Route path="/sessions/:id" element={<SessionDetail />} />
             <Route path="/grading" element={<Queue />} />
             <Route path="/grading/:id" element={<Grade />} />

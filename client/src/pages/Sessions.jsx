@@ -97,7 +97,7 @@ export default function Sessions() {
   return (
     <>
       <div className="head">
-        <h1>{t('Imtihon sessiyalari', 'Exam sessions')}</h1>
+        <div className="grow"><h1>{t('Imtihon sessiyalari', 'Exam sessions')}</h1><p className="lead">{t("Sessiya — bitta guruh uchun belgilangan vaqtdagi mock. Natijalar va jonli kuzatuv uchun sessiya nomini bosing.", "A session is a mock for one group at a set time. Click a session to monitor it and see results.")}</p></div>
         <button className="btn primary" onClick={() => setForm({})}>+ {t('Yangi sessiya', 'New session')}</button>
       </div>
       {error && <p className="error">{error}</p>}
@@ -119,7 +119,7 @@ export default function Sessions() {
                 </td>
               </tr>
             ))}
-            {data && !data.length && <tr><td colSpan={7} className="muted">{t("Sessiyalar yo'q", 'No sessions')}</td></tr>}
+            {data && !data.length && <tr><td colSpan={7} className="muted">{t("Hali sessiya yo'q. Mock o'tkazish uchun yuqoridagi «+ Yangi sessiya» tugmasini bosing.", 'No sessions yet. Press + New session above to run a mock.')}</td></tr>}
           </tbody>
         </table>
       </div>

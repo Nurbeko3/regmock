@@ -139,7 +139,7 @@ export function Users() {
   return (
     <>
       <div className="head">
-        <h1>{t('Foydalanuvchilar', 'Users')}</h1>
+        <div className="grow"><h1>{t('Foydalanuvchilar', 'Users')}</h1><p className="lead">{t("O'quvchilar va administratorlar hisoblari. O'quvchi mockni ko'rishi uchun guruhga biriktirilgan bo'lishi kerak.", "Student and administrator accounts. A student must be in a group to see mocks.")}</p></div>
         <button className="btn" onClick={() => setImp(true)}>⇪ {t('Excel / CSV dan yuklash', 'Import from Excel / CSV')}</button>
         <button className="btn primary" onClick={() => setForm({})}>+ {t("Qo'shish", 'Add')}</button>
       </div>
@@ -204,7 +204,7 @@ export function Groups() {
   };
   return (
     <>
-      <div className="head"><h1>{t('Guruhlar', 'Groups')}</h1><button className="btn primary" onClick={() => (setErr(null), setForm({ name: '', teacher_id: '' }))}>+ {t("Qo'shish", 'Add')}</button></div>
+      <div className="head"><div className="grow"><h1>{t('Guruhlar', 'Groups')}</h1><p className="lead">{t("Sinf yoki o'quv guruhlari. Mock sessiyasi butun guruhga tayinlanadi.", "Classes or study groups. A mock session is assigned to a whole group.")}</p></div><button className="btn primary" onClick={() => (setErr(null), setForm({ name: '', teacher_id: '' }))}>+ {t("Qo'shish", 'Add')}</button></div>
       {error && <p className="error">{error}</p>}
       <div className="card table-wrap">
         <table className="list">

@@ -35,7 +35,7 @@ export default function Reports() {
   return (
     <>
       <div className="head">
-        <h1>{t('Hisobotlar', 'Reports')}</h1>
+        <div className="grow"><h1>{t('Hisobotlar', 'Reports')}</h1><p className="lead">{t("Guruhni tanlang — o'quvchilarning barcha mocklar bo'yicha o'rtacha bandlari va o'sishi ko'rinadi.", "Pick a group to see average bands and progress across all mocks.")}</p></div>
         <select value={gid} onChange={(e) => setGid(e.target.value)}>
           <option value="">{t('Guruhni tanlang', 'Choose a group')}</option>
           {(groups || []).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}

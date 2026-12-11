@@ -20,7 +20,7 @@ export function Queue() {
   return (
     <>
       <div className="head">
-        <h1>{t('Baholash navbati', 'Marking queue')}</h1>
+        <div className="grow"><h1>{t('Baholash navbati', 'Marking queue')}</h1><p className="lead">{t("O'quvchilar topshirgan Writing va Speaking ishlari. «Baholash»ni bosib mezonlar bo'yicha band qo'ying. Listening va Reading avtomatik tekshiriladi.", "Submitted Writing and Speaking work. Press Mark to score by criteria. Listening and Reading are marked automatically.")}</p></div>
         <select value={filter} onChange={(e) => setFilter(e.target.value)}>
           <option value="todo">{t('Baholanmaganlar', 'Not marked')}</option>
           <option value="mine">{t('Men baholaganlar', 'Marked by me')}</option>

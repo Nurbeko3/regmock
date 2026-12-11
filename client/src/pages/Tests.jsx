@@ -63,7 +63,7 @@ export default function Tests() {
   return (
     <>
       <div className="head">
-        <h1>{t('Testlar', 'Tests')}</h1>
+        <div className="grow"><h1>{t('Testlar', 'Tests')}</h1><p className="lead">{t("Har test 4 bo'limdan iborat. Yashil — bo'lim to'liq, sariq — chala. «Qoralama» holatidagi testni sessiyaga tanlab bo'lmaydi.", "Each test has 4 sections. Green means complete, yellow incomplete. A draft test cannot be used in a session.")}</p></div>
         {canEdit && (
           <>
             <input ref={fileRef} type="file" accept=".json" hidden onChange={(e) => importJson(e.target.files[0])} />
