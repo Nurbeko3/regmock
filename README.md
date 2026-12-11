@@ -35,7 +35,7 @@ Ishlab chiqish rejimi: `npm run dev` (server 3000-portda, interfeys http://local
 
 1. **Neon:** ulanish satrlari `.env.local` da turadi. Bu fayl git'ga kirmaydi.
 2. **Render (backend):** repozitoriyni ulang — `render.yaml` sozlamalarni o'zi beradi (hudud: Ohio, Neon bilan bir joyda). `DATABASE_URL` va `DATABASE_URL_UNPOOLED` qiymatlarini Render panelida kiriting.
-3. **Vercel (interfeys):** `vercel.json` dagi `RENDER-XIZMAT-NOMI.onrender.com` o'rniga Render bergan manzilni yozing, keyin loyihani joylang. Brauzer faqat Vercel manzili bilan ishlaydi, shuning uchun cookie va mikrofon (HTTPS) muammosiz ishlaydi.
+3. **Vercel (interfeys):** `vercel.json` dagi `regmock-api.onrender.com` o'rniga Render bergan manzilni yozing, keyin loyihani joylang. Brauzer faqat Vercel manzili bilan ishlaydi, shuning uchun cookie va mikrofon (HTTPS) muammosiz ishlaydi.
 4. **Joylashdan oldin** `admin` parolini almashtiring va namuna o'quvchilarni (`student1`–`student3`) o'chiring — standart parollar ochiq internetda xavfli.
 5. Render'ning bepul tarifi 15 daqiqa so'rov bo'lmasa serverni uxlatadi; keyingi birinchi so'rov taxminan bir daqiqa kutadi. Imtihon kuni uchun pullik tarif yoki imtihondan oldin saytni ochib qo'yish tavsiya etiladi.
 6. Zaxira: Neon bazani o'zi saqlaydi (point-in-time restore). Fayllar ham bazada bo'lgani uchun alohida zaxira kerak emas. Neon bepul tarifida hajm 0.5 GB — bitta testning audiosi taxminan 30 MB.
