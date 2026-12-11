@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { api } from './api.js';
 import { fmtBand, SKILLS, SKILL_LABEL } from './shared-link.js';
 
@@ -100,5 +101,39 @@ export function TypeStats({ types }) {
         })}
       </tbody>
     </table>
+  );
+}
+
+// Tanlangan ko'nikma manzil satrida saqlanadi (?skill=reading) — sahifa yangilansa ham o'zgarmaydi
+export function useSkillParam(allowed = SKILLS) {
+  const [sp, setSp] = useSearchParams();
+  const v = sp.get('skill');
+  const skill = allowed.includes(v) ? v : 'all';
+  const setSkill = (k) => {
+    const n = new URLSearchParams(sp);
+    if (k === 'all') n.delete('skill');
+    else n.set('skill', k);
+    setSp(n, { replace: true });
+  };
+  return [skill, setSkill];
+}
+
+// Ko'nikmalar bo'yicha yorliqlar: Barchasi | Listening | Reading | Writing | Speaking
+export function SkillTabs({ value, onChange, skills = SKILLS, allLabel, info = {} }) {
+  return (
+    <div className="skill-tabs no-print">
+      {allLabel && (
+        <button className={'skill-tab all' + (value === 'all' ? ' on' : '')} onClick={() => onChange('all')}>
+          <b>{allLabel}</b>
+          {info.all != null && <small>{info.all}</small>}
+        </button>
+      )}
+      {skills.map((k) => (
+        <button key={k} className={`skill-tab ${k}` + (value === k ? ' on' : '')} onClick={() => onChange(k)}>
+          <b><i />{SKILL_LABEL[k]}</b>
+          {info[k] != null && <small>{info[k]}</small>}
+        </button>
+      ))}
+    </div>
   );
 }

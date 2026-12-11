@@ -75,20 +75,25 @@ export default function Tests() {
       {error && <p className="error">{error}</p>}
       <div className="card table-wrap">
         <table className="list">
-          <thead><tr><th>Test</th><th>{t('Modul', 'Module')}</th><th>L / R {t('savollar', 'questions')}</th><th>{t('Holat', 'Status')}</th><th>{t('Yangilangan', 'Updated')}</th><th>{t("Oldindan ko'rish", 'Preview')}</th><th /></tr></thead>
+          <thead><tr><th>Test</th><th>{t('Modul', 'Module')}</th>{SKILLS.map((k) => <th key={k}>{SKILL_LABEL[k]}</th>)}<th>{t('Holat', 'Status')}</th><th>{t('Yangilangan', 'Updated')}</th><th>{t("Oldindan ko'rish", 'Preview')}</th><th /></tr></thead>
           <tbody>
             {(data || []).map((x) => (
               <tr key={x.id}>
                 <td>{canEdit ? <Link to={`/content/tests/${x.id}`}><b>{x.title}</b></Link> : <b>{x.title}</b>}</td>
                 <td>{x.module === 'general' ? 'General Training' : 'Academic'}</td>
-                <td>{x.counts.listening} / {x.counts.reading}</td>
+                {SKILLS.map((k) => {
+                  const n = x.counts[k] || 0;
+                  const full = k === 'listening' || k === 'reading' ? n === 40 : k === 'writing' ? n >= 2 : n >= 3;
+                  const unit = k === 'writing' ? t('task', 'tasks') : k === 'speaking' ? t('qism', 'parts') : t('savol', 'questions');
+                  return <td key={k}><Link to={`/content/tests/${x.id}?skill=${k}`} className={'tag ' + (full ? 'ok' : n ? 'warn' : '')} title={t('Tahrirlash', 'Edit')}>{n} {unit}</Link></td>;
+                })}
                 <td><span className={'tag ' + STATUS[x.status][2]}>{t(STATUS[x.status][0], STATUS[x.status][1])}</span></td>
                 <td className="muted">{fmtDate(x.updated_at)}</td>
                 <td>{SKILLS.map((k) => <a key={k} className="btn sm link" href={`/preview/${x.id}/${k}`} target="_blank" rel="noreferrer">{SKILL_LABEL[k][0]}</a>)}</td>
                 <td style={{ textAlign: 'right' }}>{canEdit && <button className="btn sm danger" onClick={() => del(x)}>✕</button>}</td>
               </tr>
             ))}
-            {data && !data.length && <tr><td colSpan={7} className="muted">{t("Testlar yo'q", 'No tests')}</td></tr>}
+            {data && !data.length && <tr><td colSpan={10} className="muted">{t("Testlar yo'q", 'No tests')}</td></tr>}
           </tbody>
         </table>
       </div>

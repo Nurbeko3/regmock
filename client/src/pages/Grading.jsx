@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../ctx.jsx';
 import { api, fmtDate, media } from '../api.js';
-import { useLoad } from '../ui.jsx';
+import { useLoad, SkillTabs, useSkillParam } from '../ui.jsx';
 import Highlightable from '../Highlightable.jsx';
 import { Rich } from '../rich.jsx';
 import { ScoreTable } from './Result.jsx';
@@ -13,7 +13,10 @@ export function Queue() {
   const { t } = useApp();
   const { data, error } = useLoad('/grading/queue');
   const [filter, setFilter] = useState('todo');
-  const rows = (data || []).filter((a) => (filter === 'todo' ? !a.gradings : filter === 'mine' ? a.mine : true));
+  const [skill, setSkill] = useSkillParam(['writing', 'speaking']);
+  const byFilter = (data || []).filter((a) => (filter === 'todo' ? !a.gradings : filter === 'mine' ? a.mine : true));
+  const rows = byFilter.filter((a) => skill === 'all' || a.skill === skill);
+  const n = (k) => `${byFilter.filter((a) => k === 'all' || a.skill === k).length} ${t('ta ish', 'items')}`;
   return (
     <>
       <div className="head">
@@ -25,6 +28,7 @@ export function Queue() {
         </select>
       </div>
       {error && <p className="error">{error}</p>}
+      <SkillTabs value={skill} onChange={setSkill} skills={['writing', 'speaking']} allLabel={t('Hammasi', 'All')} info={{ all: n('all'), writing: n('writing'), speaking: n('speaking') }} />
       <div className="card table-wrap">
         <table className="list">
           <thead><tr><th>{t("O'quvchi", 'Student')}</th><th>{t('Guruh', 'Group')}</th><th>{t('Sessiya / test', 'Session / test')}</th><th>{t("Ko'nikma", 'Skill')}</th><th>{t('Topshirilgan', 'Submitted')}</th><th>{t('Holat', 'Status')}</th><th /></tr></thead>

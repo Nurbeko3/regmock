@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../ctx.jsx';
 import { api, fmtDate } from '../api.js';
-import { useLoad, Modal } from '../ui.jsx';
+import { useLoad, Modal, SkillTabs, useSkillParam } from '../ui.jsx';
 import { SessionForm } from './Sessions.jsx';
 import { SKILL_LABEL, fmtBand } from '../shared-link.js';
 import { fmtTime } from '../exam/useExam.js';
@@ -14,6 +14,7 @@ export default function SessionDetail() {
   const { data: s, error, reload } = useLoad(`/sessions/${id}`, [id]);
   const [edit, setEdit] = useState(false);
   const [events, setEvents] = useState(null);
+  const [skill, setSkill] = useSkillParam();
 
   // Jonli kuzatuv: har 10 soniyada yangilanadi
   useEffect(() => {
@@ -62,6 +63,11 @@ export default function SessionDetail() {
     setEvents({ name: u.full_name, list: all.sort((x, y) => x.at - y.at) });
   };
 
+  const tab = s.skills.includes(skill) ? skill : 'all';
+  const auto = tab === 'listening' || tab === 'reading';
+  const tabInfo = { all: `${s.roster.length} ${t("o'quvchi", 'students')}` };
+  for (const k of s.skills) tabInfo[k] = `${s.roster.filter((u) => u.attempts[k]?.status === 'submitted').length} / ${s.roster.length} ${t('topshirdi', 'submitted')}`;
+
   return (
     <>
       <div className="head">
@@ -85,7 +91,34 @@ export default function SessionDetail() {
           {s.published ? <span className="tag blue">{t("Natijalar e'lon qilingan", 'Results published')}</span> : <span className="tag warn">{t("Natijalar e'lon qilinmagan", 'Results not published')}</span>}
         </div>
       </div>
-      <div className="card table-wrap">
+      <SkillTabs value={tab} onChange={setSkill} skills={s.skills} allLabel={t('Umumiy jadval', 'Overview')} info={tabInfo} />
+      {tab !== 'all' && (
+        <div className="card table-wrap">
+          <table className="list">
+            <thead>
+              <tr><th>{t("O'quvchi", 'Student')}</th><th>{t('Holat', 'Status')}</th><th>{t('Boshlagan', 'Started')}</th><th>{t('Topshirgan', 'Submitted')}</th>{auto && <th>{t("To'g'ri javoblar", 'Correct')}</th>}<th>Band</th><th>{t('Amallar', 'Actions')}</th></tr>
+            </thead>
+            <tbody>
+              {s.roster.map((u) => {
+                const a = u.attempts[tab];
+                return (
+                  <tr key={u.id}>
+                    <td>{u.full_name}<div className="muted" style={{ fontSize: 12 }}>{u.username}</div></td>
+                    <td>{!a ? <span className="muted">{t('Boshlamagan', 'Not started')}</span> : a.status === 'in_progress' ? <span className="tag warn">{t('Jarayonda', 'In progress')}</span> : <span className="tag ok">{t('Topshirdi', 'Submitted')}</span>}</td>
+                    <td className="muted">{a ? fmtDate(a.started_at) : '—'}</td>
+                    <td className="muted">{a?.submitted_at ? fmtDate(a.submitted_at) : '—'}</td>
+                    {auto && <td>{a?.status === 'submitted' ? a.raw : '—'}</td>}
+                    <td>{a?.status === 'submitted' && a.band != null ? <b>{fmtBand(a.band)}</b> : a?.status === 'submitted' ? <span className="tag warn">{t('Baholanmagan', 'Not marked')}</span> : '—'}</td>
+                    <td>{cell(u, tab)}</td>
+                  </tr>
+                );
+              })}
+              {!s.roster.length && <tr><td colSpan={7} className="muted">{t("Guruhda o'quvchilar yo'q", 'No students in this group')}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {tab === 'all' && <div className="card table-wrap">
         <table className="list">
           <thead>
             <tr><th>{t("O'quvchi", 'Student')}</th>{s.skills.map((k) => <th key={k}>{SKILL_LABEL[k]}</th>)}<th>Overall</th><th title={t("Boshqa tabga o'tish / to'liq ekrandan chiqish", 'Tab switches / fullscreen exits')}>{t('Tabdan chiqish', 'Tab switches')}</th></tr>
@@ -102,8 +135,8 @@ export default function SessionDetail() {
             {!s.roster.length && <tr><td colSpan={7} className="muted">{t("Guruhda o'quvchilar yo'q", 'No students in this group')}</td></tr>}
           </tbody>
         </table>
-      </div>
-      <button className="btn danger no-print" onClick={() => act(async () => (await api(`/sessions/${id}?force=1`, { method: 'DELETE' }), nav('/')), t("Sessiya va undagi BARCHA natijalar o'chirilsinmi? Bu amalni qaytarib bo'lmaydi.", 'Delete this session and ALL its results? This cannot be undone.'))}>
+      </div>}
+      <button className="btn danger no-print" style={{ marginTop: 16 }} onClick={() => act(async () => (await api(`/sessions/${id}?force=1`, { method: 'DELETE' }), nav('/')), t("Sessiya va undagi BARCHA natijalar o'chirilsinmi? Bu amalni qaytarib bo'lmaydi.", 'Delete this session and ALL its results? This cannot be undone.'))}>
         {t("Sessiyani o'chirish", 'Delete session')}
       </button>
       {edit && <SessionForm session={s} onClose={() => setEdit(false)} onSaved={() => (setEdit(false), reload())} />}

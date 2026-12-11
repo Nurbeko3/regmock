@@ -27,8 +27,13 @@ async function issuesOf(testId) {
 r.get('/tests', need(...VIEW), async (req, res) => {
   const tests = await all('SELECT * FROM tests ORDER BY book DESC NULLS LAST, test_no');
   const counts = {};
-  for (const s of await all("SELECT test_id, skill, content FROM sections WHERE skill IN ('listening', 'reading')")) (counts[s.test_id] ||= {})[s.skill] = totalQuestions(J(s.content, { parts: [] }));
-  res.json(tests.map((t) => ({ ...t, counts: { listening: counts[t.id]?.listening || 0, reading: counts[t.id]?.reading || 0 } })));
+  for (const s of await all('SELECT test_id, skill, content FROM sections')) {
+    const c = J(s.content, {});
+    // L/R: savollar soni; Writing: matni bor tasklar; Speaking: savoli bor qismlar
+    const n = s.skill === 'writing' ? (c.tasks || []).filter((x) => (x.prompt || '').trim()).length : s.skill === 'speaking' ? (c.parts || []).length : totalQuestions({ parts: c.parts || [] });
+    (counts[s.test_id] ||= {})[s.skill] = n;
+  }
+  res.json(tests.map((t) => ({ ...t, counts: Object.fromEntries(SKILLS.map((k) => [k, counts[t.id]?.[k] || 0])) })));
 });
 
 r.post('/tests', need(...CONTENT), async (req, res) => {

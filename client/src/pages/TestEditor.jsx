@@ -532,7 +532,7 @@ export default function TestEditor() {
   const { t, user } = useApp();
   const [test, setTest] = useState(null);
   const [sections, setSections] = useState(null);
-  const [skill, setSkill] = useState('listening');
+  const [skill, setSkill] = useState(() => { const k = new URLSearchParams(window.location.search).get('skill'); return SKILLS.includes(k) ? k : 'listening'; });
   const [dirty, setDirty] = useState({});
   const [issues, setIssues] = useState([]);
   const [msg, setMsg] = useState(null);

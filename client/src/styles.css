@@ -259,3 +259,14 @@ details > summary { cursor: pointer; }
 @media print {
   .card { box-shadow: none; } .band-box.total { box-shadow: none; }
 }
+
+/* Ko'nikma yorliqlari */
+.skill-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.skill-tab { --c: #475467; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; cursor: pointer; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; transition: border-color .12s, box-shadow .12s, background .12s; }
+.skill-tab b { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.skill-tab b i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.skill-tab small { color: var(--muted); font-size: 13px; }
+.skill-tab:hover { border-color: #c3cad8; }
+.skill-tab.on { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), var(--shadow); background: color-mix(in srgb, var(--c) 6%, #fff); }
+.skill-tab.listening { --c: #2456e6; } .skill-tab.reading { --c: #12804a; } .skill-tab.writing { --c: #c2570c; } .skill-tab.speaking { --c: #7c3aed; }
+a.tag:hover { text-decoration: none; filter: brightness(.96); }
